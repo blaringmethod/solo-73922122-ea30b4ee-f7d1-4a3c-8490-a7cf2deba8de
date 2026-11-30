@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+node_modules
+data/*.db
+data/*.db-*
+e2e/artifacts/

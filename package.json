@@ -1,0 +1,12 @@
+{
+  "name": "shuttle-detour-e2e",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Browser end-to-end checks for the shuttle detour dispatcher",
+  "scripts": {
+    "e2e": "node e2e/run.js"
+  },
+  "devDependencies": {
+    "playwright": "^1.49.1"
+  }
+}

@@ -1,0 +1,16 @@
+services:
+  shuttle:
+    build: .
+    image: shuttle-detour:local
+    container_name: shuttle-detour
+    ports:
+      - "8000:8000"
+    environment:
+      SHUTTLE_DB: /data/shuttle.db
+      SHUTTLE_SEED: "1"
+    volumes:
+      - shuttle-data:/data
+    restart: unless-stopped
+
+volumes:
+  shuttle-data:

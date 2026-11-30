@@ -1,0 +1,11 @@
+.git
+node_modules
+e2e
+tests
+data
+*.db
+*.db-*
+__pycache__
+.pytest_cache
+README.md
+package.json

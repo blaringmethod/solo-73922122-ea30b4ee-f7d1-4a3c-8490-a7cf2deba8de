@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>司机报到 · {{ trip['code'] }}</title>
+<link rel="manifest" href="/static/manifest.webmanifest">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="driver">
+<header class="driver-top">
+  <div>
+    <span class="badge">司机</span>
+    <strong>{{ trip['code'] }}</strong>
+    <span class="muted">{{ trip['vehicle'] }} · {{ trip['driver_name'] }}</span>
+  </div>
+  <div class="conn">
+    <span id="net" class="pill ok">在线</span>
+    <span id="queue" class="pill warn" hidden>0 条待补传</span>
+  </div>
+</header>
+
+<main id="app" class="driver-main">
+  <section class="card loading" id="loading">
+    <p>正在读取路单…</p>
+  </section>
+</main>
+
+<footer class="driver-foot">
+  <span>本页可离线报到；恢复网络后自动补传，重复提交只记一次。</span>
+  <label class="demo-toggle"><input type="checkbox" id="demo-offline"> 演练：暂停上传</label>
+</footer>
+
+<script>window.__TOKEN__ = {{ trip['token']|tojson }}; window.__TRIP_CODE__ = {{ trip['code']|tojson }};</script>
+<script src="/static/driver.js"></script>
+</body>
+</html>

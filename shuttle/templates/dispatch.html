@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>园区接驳车 · 调度台</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="dispatch">
+<header class="topbar">
+  <div class="brand">
+    <span class="badge">调度</span>
+    <h1>园区接驳车 · 临时绕行调度台</h1>
+  </div>
+  <div class="sync">
+    <span id="clock">--</span>
+    <span id="net" class="pill ok">在线</span>
+  </div>
+</header>
+
+<main class="layout">
+  <section class="card route-card">
+    <div class="card-head">
+      <h2>线路停站表</h2>
+      <span id="route-version" class="muted"></span>
+    </div>
+    <p class="hint">绕行起讫站固定；调度员只能调整中间停站。改动会生成新版本，
+      只影响之后办理的换单，不会改动已发出的路单。</p>
+    <div class="route-fixed">
+      <div><label>起点（固定）</label><strong id="route-start">—</strong></div>
+      <div><label>终点（固定）</label><strong id="route-end">—</strong></div>
+    </div>
+    <form id="route-form" autocomplete="off">
+      <label>中间停站（每行一个，按行驶顺序）</label>
+      <textarea id="route-stops" rows="7" spellcheck="false"></textarea>
+      <label>调整说明</label>
+      <input id="route-note" maxlength="200" placeholder="如：东侧道路施工，绕行西门">
+      <div class="row">
+        <button type="submit" class="primary">保存为新版本</button>
+        <button type="button" id="route-reset" class="ghost">还原当前</button>
+      </div>
+    </form>
+    <div class="preview">
+      <span class="muted">当前生效停站：</span>
+      <ol id="route-preview" class="stops-inline"></ol>
+    </div>
+  </section>
+
+  <section class="card trips-card">
+    <div class="card-head">
+      <h2>车次与路单</h2>
+      <div class="row">
+        <input id="new-vehicle" placeholder="车牌，如 苏E·C3301" maxlength="40">
+        <input id="new-driver" placeholder="司机姓名" maxlength="40">
+        <button id="new-trip" class="primary small">新增车次</button>
+        <button id="refresh" class="ghost small">刷新</button>
+      </div>
+    </div>
+    <p id="flash" class="flash" hidden></p>
+    <div id="trips" class="trips"></div>
+  </section>
+</main>
+
+<footer class="foot">
+  <span>司机页链接按车次生成，发到对应司机手机。断网报到会在恢复后自动补传。</span>
+</footer>
+
+<script src="/static/dispatch.js"></script>
+</body>
+</html>
