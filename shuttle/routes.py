@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from flask import Blueprint, jsonify, render_template, request
 
+from . import billing
 from . import db as dbmod
 from . import service
 from .errors import ApiError
@@ -177,3 +178,32 @@ def api_driver_decline(token: str, request_id: int):
 @bp.get("/healthz")
 def healthz():
     return jsonify({"ok": True})
+
+
+# ---------------------------------------------------------------------------
+# outsourced shuttle billing verification
+
+
+@bp.get("/api/billing/vehicles")
+def api_billing_vehicles():
+    return jsonify({"vehicles": billing.billing_vehicles(dbmod.get_db())})
+
+
+@bp.get("/api/billing/ledger")
+def api_billing_ledger():
+    vehicle = request.args.get("vehicle") or None
+    return jsonify({"batches": billing.billing_ledger(dbmod.get_db(), vehicle)})
+
+
+@bp.post("/api/billing/preview")
+def api_billing_preview():
+    return jsonify(billing.preview_billing(dbmod.get_db(), _json_body()))
+
+
+@bp.post("/api/billing/book")
+def api_billing_book():
+    body = _json_body()
+    db = dbmod.get_db()
+    with dbmod.write_tx(db):
+        result = billing.book_billing(db, body)
+    return jsonify(result), 201

@@ -89,6 +89,39 @@ CREATE INDEX IF NOT EXISTS ix_arrival_order ON arrival(order_id);
 
 CREATE INDEX IF NOT EXISTS ix_order_trip ON trip_order(trip_id);
 CREATE INDEX IF NOT EXISTS ix_handover_trip ON handover_request(trip_id);
+
+-- Outsourced shuttle billing batches.  A batch books several fully reported,
+-- not-yet-booked trips of one vehicle at once.  All times are whole UTC
+-- seconds stored as integers; billable seconds are end_epoch - start_epoch.
+CREATE TABLE IF NOT EXISTS billing_batch (
+    id          INTEGER PRIMARY KEY AUTOINCREMENT,
+    vehicle     TEXT NOT NULL,
+    note        TEXT NOT NULL DEFAULT '',
+    created_at  TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS ix_billing_batch_vehicle ON billing_batch(vehicle);
+
+CREATE TABLE IF NOT EXISTS billing_entry (
+    id                INTEGER PRIMARY KEY AUTOINCREMENT,
+    batch_id          INTEGER NOT NULL REFERENCES billing_batch(id),
+    trip_id           INTEGER NOT NULL REFERENCES trip(id),
+    start_epoch       INTEGER NOT NULL,
+    end_epoch         INTEGER NOT NULL,
+    bill_seconds      INTEGER NOT NULL,
+    -- the gate-record intervals supplied when the batch was verified
+    start_lo_epoch    INTEGER NOT NULL,
+    start_hi_epoch    INTEGER NOT NULL,
+    end_lo_epoch      INTEGER NOT NULL,
+    end_hi_epoch      INTEGER NOT NULL,
+    created_at        TEXT NOT NULL,
+    CHECK (end_epoch > start_epoch),
+    CHECK (bill_seconds = end_epoch - start_epoch),
+    CHECK (start_lo_epoch <= start_epoch AND start_epoch <= start_hi_epoch),
+    CHECK (end_lo_epoch <= end_epoch AND end_epoch <= end_hi_epoch)
+);
+-- a trip can be booked at most once
+CREATE UNIQUE INDEX IF NOT EXISTS ux_billing_entry_trip ON billing_entry(trip_id);
+CREATE INDEX IF NOT EXISTS ix_billing_entry_batch ON billing_entry(batch_id);
 """
 
 

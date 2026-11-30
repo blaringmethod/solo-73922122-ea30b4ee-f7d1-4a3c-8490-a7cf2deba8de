@@ -155,6 +155,55 @@ td:nth-child(2) { font-family: var(--sans); }
 
 .foot { padding: 10px 22px 28px; color: var(--muted); font-size: .78rem; }
 
+/* ------------------------------------------------------------- billing */
+.billing-card { margin: 0 22px 18px; }
+.billing-card .card-head select {
+  width: auto; min-width: 260px; background: var(--panel-2); border: 1px solid var(--line);
+  border-radius: 8px; padding: 7px 10px;
+}
+.billing-candidates { margin: 10px 0; }
+.billing-pick-head {
+  display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  font-size: .82rem; color: var(--muted); margin-bottom: 6px;
+}
+.billing-pick-list { display: grid; gap: 6px; }
+.bill-pick {
+  display: flex; gap: 10px; align-items: center; flex-wrap: wrap;
+  background: var(--panel-2); border: 1px solid var(--line); border-radius: 8px;
+  padding: 8px 10px; margin: 0; font-size: .84rem; cursor: pointer;
+}
+.bill-pick.disabled { opacity: .45; cursor: not-allowed; }
+.bill-pick input { width: auto; }
+.bill-pick .bill-code { font-weight: 600; }
+.bill-pick .muted { font-family: var(--mono); font-size: .76rem; }
+
+.billing-editors { display: grid; gap: 10px; margin: 8px 0; }
+.bill-editor { background: var(--panel-2); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+.bill-editor-head { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 6px; }
+.bill-editor-head .muted { font-family: var(--mono); font-size: .76rem; }
+.bill-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 760px) { .bill-grid { grid-template-columns: 1fr; } }
+.bill-range { display: flex; gap: 6px; align-items: center; }
+.bill-range input { flex: 1; min-width: 0; padding: 7px 8px; font-family: var(--mono); font-size: .8rem; }
+.bill-range em { font-style: normal; color: var(--muted); }
+
+.billing-actions { margin: 10px 0; }
+.billing-actions #billing-note { flex: 1 1 220px; }
+
+.billing-preview-box { margin: 12px 0; }
+.bill-table { width: 100%; border-collapse: collapse; font-size: .8rem; margin-top: 8px; }
+.bill-table th, .bill-table td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.bill-table th { color: var(--muted); font-weight: 500; }
+.bill-table td { font-family: var(--mono); }
+.bill-table tr.row-bad td { color: var(--bad); }
+.pill.warn { color: var(--warn); border-color: rgba(242, 181, 75, .4); }
+
+.billing-ledger { margin-top: 16px; border-top: 1px dashed var(--line); padding-top: 10px; }
+.billing-ledger h3 { font-size: .92rem; margin-bottom: 6px; }
+.bill-batch { background: var(--panel-2); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; margin-bottom: 8px; font-size: .84rem; }
+.bill-batch summary { cursor: pointer; }
+.bill-batch .bill-table td:nth-child(2) { font-family: var(--sans); }
+
 /* ---------------------------------------------------------------- driver */
 body.driver { background: #101820; }
 .driver-top {

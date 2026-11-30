@@ -61,10 +61,39 @@
   </section>
 </main>
 
+<section class="card billing-card">
+  <div class="card-head">
+    <h2>外包接驳车 · 计费核定</h2>
+    <div class="row">
+      <select id="billing-vehicle" aria-label="选择车牌"></select>
+      <button id="billing-refresh" class="ghost small">刷新</button>
+    </div>
+  </div>
+  <p class="hint">
+    每次选择<strong>同一车牌</strong>下至多 6 趟「已报完、未入账」的车次。起终时刻默认取当前路单
+    首末站生效报到的原报时间并向下取整到秒；有门岗记录时，可把任一时刻改填为<strong>含端点</strong>的
+    整秒区间（区间必须包含原报整秒）。同车车程不得重叠、也不能占用已入账时段，前趟终时可等于后趟起时。
+    预览给出每趟起终时刻在全部可行排法中的最早/最晚值；只有每趟起终都唯一时才能整批入账。
+  </p>
+  <div id="billing-candidates" class="billing-candidates"></div>
+  <div id="billing-editors" class="billing-editors"></div>
+  <div class="row billing-actions">
+    <button id="billing-preview" class="primary">试排预览</button>
+    <button id="billing-book" class="primary" disabled>整批入账</button>
+    <input id="billing-note" maxlength="200" placeholder="批次备注（可选），如：11 月外包接驳车">
+  </div>
+  <div id="billing-preview-box" class="billing-preview-box" hidden></div>
+  <div class="billing-ledger">
+    <h3>已入账批次（重启后仍可查）</h3>
+    <div id="billing-ledger"></div>
+  </div>
+</section>
+
 <footer class="foot">
   <span>司机页链接按车次生成，发到对应司机手机。断网报到会在恢复后自动补传。</span>
 </footer>
 
 <script src="/static/dispatch.js"></script>
+<script src="/static/billing.js"></script>
 </body>
 </html>
